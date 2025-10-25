@@ -71,7 +71,9 @@ function createBall(color){
         const isRightOfPaddle=ball.x> paddle.x + paddle.len;
         if (isLeftOfPaddle || isRightOfPaddle){//if ball passes paddle, game restarts
             ball={x:midX, y:0, speedX:4, speedY: 5};
-            player.hits=0 ;    //effectively restarts scoring 
+            //player.hits=0 ;    //effectively restarts scoring 
+            player.hits=localStorage.getItem("highscore") ; //retains high score
+            funBtn.innerHTML="restart game";
             }
         else{ball.speedY=-ball.speedY;
             const midPaddle=paddle.x+(paddle.len/2);
