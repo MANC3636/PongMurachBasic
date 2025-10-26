@@ -1,3 +1,8 @@
+//this addition regards gameTimeout that stops the game after a set time
+
+//import { stopGame} from './timer.js';
+
+//startTimer(); // ✅ Output: "Timer started!"
 
 
 //button to start game
@@ -30,7 +35,12 @@ let ball={x:midX, y:0, speedX:1, speedY: 5}//why is the ball a var, but the padd
 const paddle={x:midX-50, y:canvas.height-50, len:100, direction: 0}
 const player={hits:0, hightscore:0}
 
-
+function gameTimeout(){
+        setTimeout(()=>ball.speedX=0,100);//pauses ball movement
+        setTimeout(()=>ball.speedY=0,100);
+        setTimeout(()=>alert("You timed out; please press refresh button."),200);
+        funBtn.innerHTML="Refresh to play again";
+    }
 const render=()=> {
 function createBall(color){       
         //context.arc(ball.x, ball.y, 5, 0, Math.PI*2);
@@ -57,6 +67,9 @@ function createBall(color){
         ball.y=ball.y+ball.speedY; 
        // canvas.style.backgroundColor="blue" //change three
        if (player.hits>5){funBtn.innerHTML="who let the dogs out";
+        createBall('red')//don't forget to create the func
+        gameTimeout();
+        //setTimeout(()=>document.location.reload(),300);//reloads game 
         let orange =canvas.style.backgroundColor="orange" //change four
         localStorage.setItem("bgcolor", orange);
        }
@@ -125,7 +138,7 @@ function createBall(color){
     context.fillText("High score: " + player.hightscore, canvas.width-140, player.y+30);
     
     //continue animation
-    requestAnimationFrame(render);
+    requestAnimationFrame(render)
 }
 
 //event handlers
